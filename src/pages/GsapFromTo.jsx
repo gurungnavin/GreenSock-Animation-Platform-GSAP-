@@ -2,28 +2,53 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 const GsapFromTo = () => {
+  // useGSAP(() => {
+  //   gsap.fromTo(
+  //     "#red-box",
+  //     {
+  //       x: 0,
+  //       rotation: 0,
+  //       borderRadius: "0%",
+  //     },
+  //     {
+  //       x: 250,
+  //       rotation: 360,
+  //       borderRadius: "100%",
+  //       duration: 2,
+  //       ease: "bounce.out",
+  //       repeat: -1,
+  //       yoyo: true,
+  //     }
+  //   );
+  // });
+
+
   useGSAP(() => {
-    gsap.fromTo(
-      "#red-box",
-      {
-        x: 0,
-        rotation: 0,
-        borderRadius: "0%",
-      },
-      {
-        x: 250,
-        rotation: 360,
-        borderRadius: "100%",
-        duration: 2,
-        ease: "bounce.out",
-        repeat: -1,
-        yoyo: true,
-      }
-    );
-  });
+    gsap.fromTo("#red-box", {
+      y: 120,
+      rotation: 360,
+      borderRadius: "50%",
+      duration: 1,
+      ease: "bounce.out",
+      repeat: -1,
+    }, {
+      y: 0,
+      rotation: 0,
+      borderRadius: "0%",
+      duration: 1,
+      ease: "bounce.in",
+      repeat: -1,
+      yoyo: true,
+    }
+    )
+  })
+
 
   return (
     <main>
+      <h3 className="text-white mb-3 font-bold cursor-pointer" onClick={() => window.history.back()}>
+        ← Back
+      </h3>
       <h1>GsapFromTo</h1>
 
       <p className="mt-5 text-gray-500">

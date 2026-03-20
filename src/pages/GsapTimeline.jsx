@@ -6,34 +6,38 @@ const GsapTimeline = () => {
 
   useGSAP(() => {
     timeline.to("#yellow-box", {
-      x: 250,
+      x: 350,
       rotation: 360,
       borderRadius: "100%",
       duration: 2,
       ease: "back.inOut",
     });
 
-    timeline.to("#yellow-box", {
-      y: 250,
-      scale: 2,
+    timeline.to("#blue-box", {
+      y: 30,
+      scale: 1.1,
       rotation: 360,
       borderRadius: "100%",
       duration: 2,
       ease: "back.inOut",
     });
 
-    timeline.to("#yellow-box", {
-      x: 500,
+    timeline.to("#green-box", {
+      x: 200,
       scale: 1,
       rotation: 360,
       borderRadius: "8px",
       duration: 2,
       ease: "back.inOut",
     });
+
   });
 
   return (
     <main>
+      <h3 className="text-white mb-3 font-bold cursor-pointer" onClick={() => window.history.back()}>
+        ← Back
+      </h3>
       <h1>GsapTimeline</h1>
 
       <p className="mt-5 text-gray-500">
@@ -79,6 +83,8 @@ const GsapTimeline = () => {
         </button>
 
         <div id="yellow-box" className="w-20 h-20 bg-yellow-500 rounded-lg" />
+        <div id="blue-box" className="w-20 h-20 bg-blue-500 rounded-lg" />
+        <div id="green-box" className="w-20 h-20 bg-green-500 rounded-lg" />
       </div>
     </main>
   );

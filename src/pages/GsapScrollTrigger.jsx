@@ -34,6 +34,9 @@ const GsapScrollTrigger = () => {
 
   return (
     <main>
+      <h3 className="text-white mb-3 font-bold cursor-pointer" onClick={() => window.history.back()}>
+        ← Back
+      </h3>
       <h1>GsapScrollTrigger</h1>
 
       <p className="mt-5 text-gray-500">

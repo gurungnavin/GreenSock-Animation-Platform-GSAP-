@@ -27,6 +27,9 @@ const GsapText = () => {
 
   return (
     <main>
+      <h3 className="text-white mb-3 font-bold cursor-pointer" onClick={() => window.history.back()}>
+        ← Back
+      </h3>
       <h1 id="text" className="opacity-0 translate-y-10">
         GsapText
       </h1>

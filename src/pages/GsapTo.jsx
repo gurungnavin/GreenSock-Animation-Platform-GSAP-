@@ -7,15 +7,36 @@ const GsapTo = () => {
       x: 250,
       rotation: 360,
       borderRadius: "100%",
-      duration: 2,
-      ease: "elastic",
-      repeat: -1,
+      duration: 4, // will make the animation last for 4 seconds
+      ease: "elastic", // will make the animation bounce at the end
+      repeat: -1, // will make the animation repeat indefinitely
       yoyo: true, // will make the animation reverse on every other cycle
     });
   });
 
+  // useGSAP(()=> {
+  //   gsap.fromTo("#blue-box", {
+  //     x: () => window.innerWidth / 5,
+  //     rotation: 360,
+  //     repeat: -1,
+  //     yoyo: true,
+  //     duration: 2,
+  //     ease: "elastic",
+  //   }, {
+  //     x: 250,
+  //     rotation: 0,
+  //     repeat: -1,
+  //     xPercent: 50,
+  //     scaleX: 1.1,
+  //     yoyo: true,
+  //   })
+  // })
+
   return (
     <main>
+      <h3 className="text-white mb-3 font-bold cursor-pointer" onClick={() => window.history.back()}>
+        ← Back
+      </h3>
       <h1>GsapTo</h1>
 
       <p className="mt-5 text-gray-500">
