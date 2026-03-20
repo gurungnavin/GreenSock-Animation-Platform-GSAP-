@@ -2,6 +2,38 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 const GsapTimeline = () => {
+  // const timeline = gsap.timeline({ repeat: -1, repeatDelay: 1, yoyo: true });
+
+  // useGSAP(() => {
+  //   timeline.to("#yellow-box", {
+  //     x: 350,
+  //     rotation: 360,
+  //     borderRadius: "100%",
+  //     duration: 2,
+  //     ease: "back.inOut",
+  //   });
+
+  //   timeline.to("#blue-box", {
+  //     y: 30,
+  //     scale: 1.1,
+  //     rotation: 360,
+  //     borderRadius: "100%",
+  //     duration: 2,
+  //     ease: "back.inOut",
+  //   });
+
+  //   timeline.to("#green-box", {
+  //     x: 200,
+  //     scale: 1,
+  //     rotation: 360,
+  //     borderRadius: "8px",
+  //     duration: 2,
+  //     ease: "back.inOut",
+  //   });
+
+  // });
+
+
   const timeline = gsap.timeline({ repeat: -1, repeatDelay: 1, yoyo: true });
 
   useGSAP(() => {
@@ -14,7 +46,7 @@ const GsapTimeline = () => {
     });
 
     timeline.to("#blue-box", {
-      y: 30,
+      x: 300,
       scale: 1.1,
       rotation: 360,
       borderRadius: "100%",
@@ -30,8 +62,10 @@ const GsapTimeline = () => {
       duration: 2,
       ease: "back.inOut",
     });
-
   });
+
+
+
 
   return (
     <main>

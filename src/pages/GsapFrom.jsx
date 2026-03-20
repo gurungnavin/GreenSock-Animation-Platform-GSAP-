@@ -1,5 +1,6 @@
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { use } from "react";
 
 const GsapFrom = () => {
   useGSAP(() => {
@@ -13,6 +14,18 @@ const GsapFrom = () => {
       yoyo: true,
     });
   });
+
+  useGSAP(() => {
+    gsap.from("#blue-text", {
+     opacity: 0,
+     y:400,
+     duration: 3,
+     repeat: -1,
+     yoyo:  true, // Enable yoyo to reverse the animation on each repeat
+     ease: "elastic.out(1, 0.5)", // Elastic easing for a bouncy effect 1 is the amplitude and 0.5 is the period
+     delay: 0.1,
+    })
+  })
 
   return (
     <main>
@@ -48,6 +61,7 @@ const GsapFrom = () => {
 
       <div className="mt-20">
         <div id="green-box" className="w-20 h-20 bg-green-500 rounded-lg" />
+        <h2 id="blue-text" className="text-2xl font-bold text-blue-400 mt-20">Hello, World!, GSapFrom Method.</h2>
       </div>
     </main>
   );

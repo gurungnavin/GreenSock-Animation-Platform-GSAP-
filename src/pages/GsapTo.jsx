@@ -7,30 +7,35 @@ const GsapTo = () => {
       x: 250,
       rotation: 360,
       borderRadius: "100%",
-      duration: 4, // will make the animation last for 4 seconds
+      duration: 2, // will make the animation last for 2 seconds
       ease: "elastic", // will make the animation bounce at the end
       repeat: -1, // will make the animation repeat indefinitely
       yoyo: true, // will make the animation reverse on every other cycle
     });
   });
 
-  // useGSAP(()=> {
-  //   gsap.fromTo("#blue-box", {
-  //     x: () => window.innerWidth / 5,
-  //     rotation: 360,
-  //     repeat: -1,
-  //     yoyo: true,
-  //     duration: 2,
-  //     ease: "elastic",
-  //   }, {
-  //     x: 250,
-  //     rotation: 0,
-  //     repeat: -1,
-  //     xPercent: 50,
-  //     scaleX: 1.1,
-  //     yoyo: true,
-  //   })
-  // })
+  useGSAP(()=> {
+    gsap.fromTo("#green-box", {
+      x: 0,
+      rotation: 360,
+      repeat: -1,
+      yoyo: true, // will make the animation reverse on every other cycle
+      duration: 1, // will make the animation last for 3 seconds
+      ease: "elastic",
+    }, 
+    {
+      x: 200,
+      rotation: 0,
+      borderRadius: "100%",
+      backgroundColor: "yellow",
+      repeat: -1,
+      xPercent: 20, // will move the element 50% of its width to the right
+      scaleX: 1.5,
+      yoyo: true,
+      ease: "power1.inOut",
+    }
+  )
+  })
 
   return (
     <main>
@@ -65,6 +70,11 @@ const GsapTo = () => {
 
       <div className="mt-20">
         <div id="blue-box" className="w-20 h-20 bg-blue-500 rounded-lg" />
+      </div>
+
+      <div className="mt-20">
+        <div id="green-box" className="w-20 h-20 bg-green-300 rounded-lg">
+        </div>
       </div>
     </main>
   );

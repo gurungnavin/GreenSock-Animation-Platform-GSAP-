@@ -24,7 +24,8 @@ const GsapFromTo = () => {
 
 
   useGSAP(() => {
-    gsap.fromTo("#red-box", {
+    // Animate the red box from its current state to a new state and then back to its current state
+    gsap.fromTo("#red-box", { 
       y: 120,
       rotation: 360,
       borderRadius: "50%",
