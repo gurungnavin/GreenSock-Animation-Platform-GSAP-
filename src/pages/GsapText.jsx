@@ -62,6 +62,13 @@ const GsapText = () => {
         </a>{" "}
         plugin.
       </p>
+
+      <div id="text" className="opacity-0 translate-y-10 mt-6">
+          <h1>Gurung Navin</h1>
+          <p className="mt-5 text-white para">
+            I am a passionate web developer with expertise in JavaScript, React, and GSAP. I enjoy creating interactive and engaging web experiences using these technologies.
+          </p>
+      </div>
     </main>
   );
 };

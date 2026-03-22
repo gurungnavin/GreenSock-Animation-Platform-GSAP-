@@ -6,31 +6,35 @@ import { ScrollTrigger } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
 
 const GsapScrollTrigger = () => {
-  const scrollRef = useRef();
+  const scrollRef = useRef(); // useRef allows us to reference the DOM element that we want to animate.
 
-  useGSAP(
-    () => {
-      // get all the boxes in the scrollRef
-      const boxes = gsap.utils.toArray(scrollRef.current.children);
+  useGSAP(() => {
+    const boxes = gsap.utils.toArray(scrollRef.current.children); // gsap.utils.selector allows us to select the elements that we want to animate.
+    console.log("boxes:", boxes);
 
-      boxes.forEach((box) => {
-        gsap.to(box, {
-          x: 150 * (boxes.indexOf(box) + 4.5),
-          rotation: 360,
-          borderRadius: "100%",
-          scale: 1.5,
-          scrollTrigger: {
-            trigger: box,
-            start: "bottom bottom", // when the bottom of the box hits the bottom of the viewport
-            end: "top 20%", // end when the top of the box hits 20% from the top of the viewport
-            scrub: true, // scrubbing makes the animation smooth
-          },
-          ease: "power1.inOut",
-        });
+
+    boxes.forEach((box, index) => {
+      gsap.to(box, {
+        scrollTrigger: {
+          trigger: box, // the element that triggers the animation
+          start: "top 80%", // when the top of the trigger hits 80% of the viewport height
+          end: "top 30%", // when the top of the trigger hits 30% of the viewport height
+          scrub: true, // smooth scrubbing, takes 1 second to "catch up" to the scrollbar
+          markers: true, // show markers for start and end points
+        },
+
+        x: 900, // move the box up by 200 pixels
+        rotation: 360, // rotate the box 360 degrees
+        duration: 1, // animation duration of 1 second
+        borderRadius: "50%", // animate the border radius to 50%
+        ease: "power1.inOut", // easing function for the animation
       });
-    },
-    { scope: scrollRef }
-  );
+      console.log(`box ${index}:`, box);
+    });
+  }, [scrollRef]);
+
+
+
 
   return (
     <main>
@@ -88,11 +92,15 @@ const GsapScrollTrigger = () => {
       <div className="mt-20 w-full h-screen" ref={scrollRef}>
         <div
           id="scroll-pink"
-          className="scroll-box w-20 h-20 rounded-lg bg-pink-500"
+          className="scroll-box w-20 h-20 rounded-lg bg-pink-500 mb-2"
         />
         <div
           id="scroll-orange"
-          className="scroll-box w-20 h-20 rounded-lg bg-orange-500"
+          className="scroll-box w-20 h-20 rounded-lg bg-orange-500 mb-2"
+        />
+        <div
+          id="scroll-green"
+          className="scroll-box w-20 h-20 rounded-lg bg-green-500 mb-2"
         />
       </div>
     </main>
